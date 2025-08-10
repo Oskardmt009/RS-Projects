@@ -1,32 +1,37 @@
 # Base de datos con variable cualitativa
 
 library(readxl)
-Dulces <- read_excel("F:/Trabajos y Proyectos de Estadística/01 Mi primer análisis de datos/Sabor de dulces.xlsx")
-View(Dulces)
+Dulces <- read_excel("Sabor de dulces.xlsx") # Lee el archivo de excel
+#  importar datos desde archivos de Excel (.xls y .xlsx) a R,
+# convirtiéndolos en marcos de datos
+View(Dulces) # muestra la tabla del archivo
 
 
-install.packages("ggplot2")
+install.packages("ggplot2") #instala paquetes de gráficos
+
 #Medidas de tendencia central
 
 # Calcular la moda (se instala el paquete primero)
 
 max_cantidad <- Dulces[which.max(Dulces$Cantidad), ]
+#Imprime la moda con su respectivo dato
 print(max_cantidad)
 
 #Gráficas
 
-library(ggplot2)
-library(dplyr)
+library(ggplot2) # Activa la librería de gráficas
+library(dplyr) # manipula datos
 
 
 #Diagrama de barras
+
 
 ggplot(Dulces, aes(x = Sabor, y = Cantidad)) +
   geom_bar(stat = "identity", fill = "skyblue", color = "black") +
   theme_minimal() +
   labs(title = "Cantidad de dulces por sabor", x = "Sabor", y = "Cantidad")
 
-mnmn ##Diagrama de Torta
+##Diagrama de Torta
 
 # Agrupar por Sabor y sumar la cantidad de dulces
 datos_frecuencia <- Dulces %>%
